@@ -5,8 +5,8 @@ import { initSystemUI } from './system-ui.js';
 import { H264Player, probeH264Support } from './h264-player.js';
 
 (() => {
-  const TOKEN_KEY = 'macremote_token';
-  const PREFS_KEY = 'macremote_prefs';
+    const TOKEN_KEY = 'winremote_token';
+  const PREFS_KEY = 'winremote_prefs';
 
   // Read token from URL on first open, persist, and strip from URL bar.
   const urlParams = new URLSearchParams(window.location.search);
@@ -705,7 +705,7 @@ import { H264Player, probeH264Support } from './h264-player.js';
     if (!text) return;
     if (send({ op: 'type', text })) {
       typeBox.value = '';
-      showToast('Typed on Mac');
+      showToast('Typed on PC');
       haptic(10);
     } else {
       showToast('Not connected');
@@ -723,7 +723,7 @@ import { H264Player, probeH264Support } from './h264-player.js';
         body: JSON.stringify({ text, paste }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      showToast(paste ? 'Sent & pasted ⌘V' : 'Copied to Mac clipboard');
+      showToast(paste ? 'Sent & pasted (Ctrl+V)' : 'Copied to PC clipboard');
       haptic(10);
       return true;
     } catch {
@@ -772,7 +772,7 @@ import { H264Player, probeH264Support } from './h264-player.js';
           // Ignore write denial; text is in the box anyway.
         }
       }
-      showToast(data.truncated ? 'Pulled (truncated)' : 'Pulled from Mac');
+      showToast(data.truncated ? 'Pulled (truncated)' : 'Pulled from PC');
       haptic(10);
     } catch {
       showToast('Clipboard pull failed');
@@ -861,16 +861,16 @@ import { H264Player, probeH264Support } from './h264-player.js';
     });
   }
 
-  setupGuardedAction($('btnSleep'), 'Sleep Display', 'Confirm Sleep?', () => {
+  setupGuardedAction($('btnSleep'), 'Sleep PC', 'Confirm Sleep?', () => {
     send({ op: 'sleep' });
     macSleeping = true;
-    setStatus('sleep', 'Mac Sleep');
-    showToast('Sleeping Mac display');
+    setStatus('sleep', 'PC Sleep');
+    showToast('Sleeping PC');
   });
 
-  setupGuardedAction($('btnLock'), 'Lock Mac', 'Confirm Lock?', () => {
+  setupGuardedAction($('btnLock'), 'Lock PC', 'Confirm Lock?', () => {
     send({ op: 'lock' });
-    showToast('Mac locked');
+    showToast('PC locked');
   });
 
   // -------------------------------------------------------------------------
@@ -898,7 +898,7 @@ import { H264Player, probeH264Support } from './h264-player.js';
   const screenPermText = $('screenPermText');
   const screenRetryBtn = $('screenRetryBtn');
 
-  const SCREEN_MODE_KEY = 'macremote_screen_transport';
+  const SCREEN_MODE_KEY = 'winremote_screen_transport';
   let screenMode = 'click';
   let screenTransport = localStorage.getItem(SCREEN_MODE_KEY) || 'snapshot'; // 'stream' | 'snap' | 'snapshot'
   if (!['stream', 'snap', 'snapshot'].includes(screenTransport)) screenTransport = 'snapshot';
@@ -1344,7 +1344,7 @@ import { H264Player, probeH264Support } from './h264-player.js';
       }
 
       if (res.status === 403) {
-        let errText = 'Screen & System Audio Recording permission is required. Enable Terminal (or node) in System Settings → Privacy & Security → Screen & System Audio Recording, then retry.';
+        let errText = 'Make sure win-stream.exe is compiled and you are signed in to an active Windows desktop session, then retry.';
         try {
           const j = await res.json();
           if (j.error) errText = j.error;

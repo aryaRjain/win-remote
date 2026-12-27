@@ -1,7 +1,7 @@
 {
-  "name": "MacRemote",
-  "short_name": "MacRemote",
-  "description": "Lightweight MacBook trackpad, keyboard, and system remote control.",
+  "name": "WinRemote",
+  "short_name": "WinRemote",
+  "description": "Lightweight Windows PC trackpad, keyboard, and system remote control.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

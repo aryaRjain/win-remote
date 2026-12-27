@@ -30,7 +30,7 @@ export function initClipboardUI({ getToken, showToast, haptic }) {
     pauseBtn.textContent = settings.paused ? 'Resume' : 'Pause';
     pausedBadge.classList.toggle('hidden', !settings.paused);
     persistBtn.classList.toggle('active', settings.persist);
-    persistBtn.textContent = settings.persist ? 'Save: Mac' : 'Session Only';
+    persistBtn.textContent = settings.persist ? 'Save: PC' : 'Session Only';
     filterAllBtn.classList.toggle('active', !pinnedOnly);
     filterPinBtn.classList.toggle('active', pinnedOnly);
   }
@@ -55,7 +55,7 @@ export function initClipboardUI({ getToken, showToast, haptic }) {
       top.className = 'clip-item-meta';
       const badge = document.createElement('span');
       badge.className = `clip-source ${item.source}`;
-      badge.textContent = item.source === 'phone' ? 'Phone' : 'Mac';
+      badge.textContent = item.source === 'phone' ? 'Phone' : 'PC';
       const metaText = document.createElement('span');
       metaText.textContent = `${relativeTime(item.ts)} · ${item.length ?? item.text.length} chars`;
       top.append(badge, metaText);
@@ -114,13 +114,13 @@ export function initClipboardUI({ getToken, showToast, haptic }) {
       const toMacBtn = document.createElement('button');
       toMacBtn.type = 'button';
       toMacBtn.className = 'chip-btn';
-      toMacBtn.textContent = 'To Mac';
+      toMacBtn.textContent = 'To PC';
       toMacBtn.addEventListener('click', () => copyToMac(item.id, false));
 
       const pasteBtn = document.createElement('button');
       pasteBtn.type = 'button';
       pasteBtn.className = 'chip-btn';
-      pasteBtn.textContent = 'Paste ⌘V';
+      pasteBtn.textContent = 'Paste Ctrl+V';
       pasteBtn.addEventListener('click', () => copyToMac(item.id, true));
 
       const pinBtn = document.createElement('button');
@@ -171,7 +171,7 @@ export function initClipboardUI({ getToken, showToast, haptic }) {
         body: JSON.stringify({ paste }),
       });
       if (!res.ok) throw new Error();
-      showToast(paste ? 'Pasted on Mac ⌘V' : 'Copied to Mac clipboard');
+      showToast(paste ? 'Pasted on PC (Ctrl+V)' : 'Copied to PC clipboard');
       haptic(8);
     } catch {
       showToast('Copy failed');

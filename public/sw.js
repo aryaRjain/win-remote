@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'macremote-shell-v8';
+const CACHE_VERSION = 'winremote-shell-v1';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

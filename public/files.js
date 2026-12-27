@@ -280,15 +280,15 @@ export function initFiles({ getToken, showToast, haptic }) {
         const revBtn = document.createElement('button');
         revBtn.type = 'button';
         revBtn.className = 'chip-btn';
-        revBtn.textContent = 'Finder';
-        revBtn.addEventListener('click', () => callFilePost('/api/files/reveal', entry.relPath, 'Revealed in Finder'));
+        revBtn.textContent = 'Explorer';
+        revBtn.addEventListener('click', () => callFilePost('/api/files/reveal', entry.relPath, 'Revealed in Explorer'));
         actions.appendChild(revBtn);
 
         const cpBtn = document.createElement('button');
         cpBtn.type = 'button';
         cpBtn.className = 'chip-btn';
         cpBtn.textContent = 'Path';
-        cpBtn.addEventListener('click', () => callFilePost('/api/files/copy-path', entry.relPath, 'Path copied to Mac'));
+        cpBtn.addEventListener('click', () => callFilePost('/api/files/copy-path', entry.relPath, 'Path copied to PC'));
         actions.appendChild(cpBtn);
 
         if (canDelete) {

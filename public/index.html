@@ -7,8 +7,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="MacRemote" />
-    <title>MacRemote</title>
+    <meta name="apple-mobile-web-app-title" content="WinRemote" />
+    <title>WinRemote</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -46,9 +46,9 @@
         <span id="hVol" class="h-chip">Vol --</span>
       </div>
 
-      <!-- Accessibility Permission Warning -->
+      <!-- Accessibility Warning (unused on Windows) -->
       <div id="accessBanner" class="banner hidden" role="alert">
-        <span>Accessibility permission is not granted on your Mac. Enable <strong>mac-input</strong> in System Settings → Privacy &amp; Security → Accessibility.</span>
+        <span>Input helper is not running yet. Check the WinRemote console window.</span>
         <button id="accessDismiss" class="banner-dismiss" type="button" aria-label="Dismiss">&times;</button>
       </div>
 
@@ -57,7 +57,7 @@
         <!-- Tab 1: Trackpad -->
         <section id="view-pad" class="view pad-view active" aria-label="Trackpad">
           <div class="pad-toolbar">
-            <span class="pad-hint">1f move/tap · 2f scroll/right · 3f spaces</span>
+            <span class="pad-hint">1f move/tap · 2f scroll/right · 3f desktops</span>
             <button id="padSettingsToggle" class="chip-btn" type="button" aria-expanded="false">
               <span>Tune</span>
             </button>
@@ -91,7 +91,7 @@
               <div>
                 Tap = Click · 2× Tap = Double Click<br />
                 2-Finger Drag = Scroll · 2-Finger Tap = Right Click<br />
-                3-Finger Swipe = Mission / Exposé / Spaces
+                3-Finger Swipe = Task View / Desktop / Virtual Desktops
               </div>
             </div>
           </div>
@@ -158,19 +158,17 @@
 
           <div id="screenStage" class="screen-stage" aria-label="Mac display viewport">
             <div id="screenZoomLayer" class="screen-zoom-layer">
-              <canvas id="screenCanvas" class="screen-img hidden" aria-label="Mac live stream canvas"></canvas>
-              <img id="screenImg" class="screen-img hidden" alt="Mac screen preview" draggable="false" />
+              <canvas id="screenCanvas" class="screen-img hidden" aria-label="PC live stream canvas"></canvas>
+              <img id="screenImg" class="screen-img hidden" alt="PC screen preview" draggable="false" />
             </div>
             <div id="screenTapDot" class="screen-tap-dot hidden"></div>
             <button id="screenStatusChip" class="screen-status-chip" type="button" title="Toggle stream stats">Waiting...</button>
 
             <div id="screenPermOverlay" class="screen-perm-overlay hidden">
               <div class="screen-perm-card">
-                <h3>Screen Recording Needed</h3>
+                <h3>Screen Capture Unavailable</h3>
                 <p id="screenPermText">
-                  Enable <strong>Terminal</strong> (or <strong>node</strong>) in
-                  <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong>,
-                  then tap Retry.
+                  Make sure <strong>win-stream.exe</strong> is compiled and you are signed in to an active Windows desktop session, then tap Retry.
                 </p>
                 <button id="screenRetryBtn" class="btn primary" type="button">Retry</button>
               </div>
@@ -181,7 +179,7 @@
         <!-- Tab 3: Deck (Macros & Workflows) -->
         <section id="view-deck" class="view deck-view" aria-label="Shortcut decks and macros">
           <div class="deck-topbar">
-            <span id="deckActiveApp" class="deck-app-pill" title="Active Mac app">Mac</span>
+            <span id="deckActiveApp" class="deck-app-pill" title="Active PC app">PC</span>
             <div class="deck-topbar-actions">
               <button id="deckAutoBtn" class="chip-btn active" type="button" aria-pressed="true">Auto</button>
               <button id="deckEditBtn" class="chip-btn" type="button" aria-pressed="false">Edit</button>
@@ -210,7 +208,7 @@
               </div>
               <div class="editor-fields">
                 <input id="deckNameInput" class="editor-input" type="text" placeholder="Deck name" maxlength="40" />
-                <input id="deckMatchInput" class="editor-input" type="text" placeholder="Auto-match apps (comma-separated: safari, com.apple.Safari)" />
+                <input id="deckMatchInput" class="editor-input" type="text" placeholder="Auto-match apps (comma-separated: chrome, msedge, code)" />
               </div>
               <div class="btn-row">
                 <button id="deckAddMacroBtn" class="btn primary" type="button">+ New Macro</button>
@@ -269,8 +267,8 @@
           <div id="filesUploadCard" class="card files-upload-card">
             <div class="files-upload-row">
               <div>
-                <div class="card-title">Send to Mac Inbox</div>
-                <div class="small-note">Photos, videos, PDFs, ZIPs — saved to ~/Downloads/MacRemote</div>
+                <div class="card-title">Send to PC Inbox</div>
+                <div class="small-note">Photos, videos, PDFs, ZIPs — saved to Downloads\WinRemote</div>
               </div>
               <button id="filesUploadPickBtn" class="btn primary" type="button">Upload</button>
             </div>
@@ -297,10 +295,10 @@
               <h3 class="card-title">Type &amp; Paste</h3>
               <span class="small-note">Unicode supported</span>
             </div>
-            <textarea id="typeBox" class="type-box" placeholder="Type text to send to your Mac..."></textarea>
+            <textarea id="typeBox" class="type-box" placeholder="Type text to send to your PC..."></textarea>
             <div class="btn-row">
               <button id="btnTypeLive" class="btn primary" type="button">Type Live</button>
-              <button id="btnSendPaste" class="btn" type="button">Send &amp; Paste ⌘V</button>
+              <button id="btnSendPaste" class="btn" type="button">Send &amp; Paste Ctrl+V</button>
             </div>
           </div>
 
@@ -311,8 +309,8 @@
               <span id="clipPausedBadge" class="warn-pill hidden">Paused</span>
             </div>
             <div class="btn-row">
-              <button id="btnClipPush" class="btn" type="button">Push to Mac</button>
-              <button id="btnClipPull" class="btn" type="button">Pull from Mac</button>
+              <button id="btnClipPush" class="btn" type="button">Push to PC</button>
+              <button id="btnClipPull" class="btn" type="button">Pull from PC</button>
             </div>
             <input id="clipSearchInput" class="editor-input" type="search" placeholder="Search clipboard history…" autocomplete="off" />
             <div class="clip-toolbar">
@@ -322,11 +320,11 @@
               </div>
               <div class="clip-toolbar-right">
                 <button id="clipPauseBtn" class="chip-btn" type="button">Pause</button>
-                <button id="clipPersistBtn" class="chip-btn active" type="button">Save: Mac</button>
+                <button id="clipPersistBtn" class="chip-btn active" type="button">Save: PC</button>
                 <button id="clipClearBtn" class="chip-btn danger-chip" type="button">Clear</button>
               </div>
             </div>
-            <div class="small-note">Note: macOS password-manager concealment isn't readable via <code>pbpaste</code>; tap <strong>Pause</strong> before copying sensitive secrets.</div>
+            <div class="small-note">Tap <strong>Pause</strong> before copying passwords or sensitive secrets.</div>
             <div id="clipHistoryList" class="clip-history-list"></div>
           </div>
 
@@ -340,10 +338,10 @@
               </label>
             </div>
             <div class="btn-row four">
-              <button class="btn mod-btn" data-mod="cmd" type="button">⌘ Cmd</button>
-              <button class="btn mod-btn" data-mod="ctrl" type="button">⌃ Ctrl</button>
-              <button class="btn mod-btn" data-mod="opt" type="button">⌥ Opt</button>
-              <button class="btn mod-btn" data-mod="shift" type="button">⇧ Shift</button>
+              <button class="btn mod-btn" data-mod="win" type="button">⊞ Win</button>
+              <button class="btn mod-btn" data-mod="ctrl" type="button">Ctrl</button>
+              <button class="btn mod-btn" data-mod="alt" type="button">Alt</button>
+              <button class="btn mod-btn" data-mod="shift" type="button">Shift</button>
             </div>
             <div class="btn-row four">
               <button class="btn key-btn" data-key="esc" type="button">Esc</button>
@@ -366,18 +364,18 @@
           <div class="card">
             <h3 class="card-title">Shortcuts</h3>
             <div class="shortcuts-grid">
-              <button class="btn shortcut-btn" data-key="c" data-mods="cmd" type="button">Copy</button>
-              <button class="btn shortcut-btn" data-key="v" data-mods="cmd" type="button">Paste</button>
-              <button class="btn shortcut-btn" data-key="x" data-mods="cmd" type="button">Cut</button>
-              <button class="btn shortcut-btn" data-key="z" data-mods="cmd" type="button">Undo</button>
-              <button class="btn shortcut-btn" data-key="z" data-mods="cmd,shift" type="button">Redo</button>
-              <button class="btn shortcut-btn" data-key="a" data-mods="cmd" type="button">Select All</button>
-              <button class="btn shortcut-btn" data-key="f" data-mods="cmd" type="button">Find</button>
-              <button class="btn shortcut-btn" data-key="w" data-mods="cmd" type="button">Close</button>
-              <button class="btn shortcut-btn" data-key="t" data-mods="cmd" type="button">New Tab</button>
-              <button class="btn shortcut-btn" data-key="space" data-mods="cmd" type="button">Spotlight</button>
-              <button class="btn shortcut-btn" data-key="tab" data-mods="cmd" type="button">⌘ Tab</button>
-              <button class="btn gesture-btn" data-gesture="mission" type="button">Mission</button>
+              <button class="btn shortcut-btn" data-key="c" data-mods="ctrl" type="button">Copy</button>
+              <button class="btn shortcut-btn" data-key="v" data-mods="ctrl" type="button">Paste</button>
+              <button class="btn shortcut-btn" data-key="x" data-mods="ctrl" type="button">Cut</button>
+              <button class="btn shortcut-btn" data-key="z" data-mods="ctrl" type="button">Undo</button>
+              <button class="btn shortcut-btn" data-key="y" data-mods="ctrl" type="button">Redo</button>
+              <button class="btn shortcut-btn" data-key="a" data-mods="ctrl" type="button">Select All</button>
+              <button class="btn shortcut-btn" data-key="f" data-mods="ctrl" type="button">Find</button>
+              <button class="btn shortcut-btn" data-key="w" data-mods="ctrl" type="button">Close</button>
+              <button class="btn shortcut-btn" data-key="t" data-mods="ctrl" type="button">New Tab</button>
+              <button class="btn shortcut-btn" data-key="s" data-mods="win" type="button">Search</button>
+              <button class="btn shortcut-btn" data-key="tab" data-mods="alt" type="button">Alt+Tab</button>
+              <button class="btn gesture-btn" data-gesture="mission" type="button">Task View</button>
             </div>
           </div>
 
@@ -400,14 +398,14 @@
           <div class="card">
             <h3 class="card-title">Launch Apps</h3>
             <div class="apps-grid">
-              <button class="btn app-btn" data-app="finder" type="button">Finder</button>
-              <button class="btn app-btn" data-app="safari" type="button">Safari</button>
+              <button class="btn app-btn" data-app="explorer" type="button">Explorer</button>
+              <button class="btn app-btn" data-app="edge" type="button">Edge</button>
               <button class="btn app-btn" data-app="chrome" type="button">Chrome</button>
               <button class="btn app-btn" data-app="terminal" type="button">Terminal</button>
               <button class="btn app-btn" data-app="vscode" type="button">VS Code</button>
               <button class="btn app-btn" data-app="spotify" type="button">Spotify</button>
-              <button class="btn app-btn" data-app="music" type="button">Music</button>
-              <button class="btn app-btn" data-app="notes" type="button">Notes</button>
+              <button class="btn app-btn" data-app="notepad" type="button">Notepad</button>
+              <button class="btn app-btn" data-app="task manager" type="button">Task Mgr</button>
               <button class="btn app-btn" data-app="settings" type="button">Settings</button>
             </div>
           </div>
@@ -419,8 +417,8 @@
               <span class="small-note">Tap twice to confirm</span>
             </div>
             <div class="btn-row">
-              <button id="btnSleep" class="btn danger" type="button">Sleep Display</button>
-              <button id="btnLock" class="btn danger" type="button">Lock Mac</button>
+              <button id="btnSleep" class="btn danger" type="button">Sleep PC</button>
+              <button id="btnLock" class="btn danger" type="button">Lock PC</button>
             </div>
           </div>
         </section>
@@ -481,9 +479,9 @@
     <!-- Pairing Token Overlay -->
     <div id="tokenOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
       <form id="tokenForm" class="overlay-card">
-        <h2 id="pairTitle">Pair MacRemote</h2>
+        <h2 id="pairTitle">Pair WinRemote</h2>
         <p>
-          Enter the pairing token shown in your Mac's Terminal (or scan the QR code).
+          Enter the pairing token shown in your PC's WinRemote console (or scan the QR code).
           iPhone Home Screen web apps use isolated storage, so you'll be asked for the token once on first launch.
         </p>
         <input id="tokenInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste pairing token" required />
@@ -507,8 +505,8 @@
             <button id="sysVolMuteBtn" class="chip-btn" type="button">Mute</button>
           </div>
           <div class="btn-row">
-            <button id="sysSleepBtn" class="btn danger" type="button">Sleep Display</button>
-            <button id="sysLockBtn" class="btn danger" type="button">Lock Mac</button>
+            <button id="sysSleepBtn" class="btn danger" type="button">Sleep PC</button>
+            <button id="sysLockBtn" class="btn danger" type="button">Lock PC</button>
           </div>
 
           <div class="card-header" style="margin-top:6px;">

@@ -23,7 +23,7 @@ function resolvePressure(memory) {
   return {
     key: 'green',
     label: 'Green',
-    note: 'Healthy — macOS keeps unused RAM cached and frees it automatically.',
+    note: 'Healthy — Windows caches unused RAM and frees it automatically.',
   };
 }
 
@@ -131,7 +131,7 @@ export function initSystemUI({ getToken, send, showToast, haptic, onSwitchTab })
         <div class="sys-metric">
           <div class="sys-metric-label">Cached Files</div>
           <div class="sys-metric-val">${cachedStr}</div>
-          <div class="sys-metric-sub">Reclaimable by macOS</div>
+          <div class="sys-metric-sub">Available RAM</div>
         </div>
         <div class="sys-metric">
           <div class="sys-metric-label">Pressure</div>
@@ -448,15 +448,15 @@ export function initSystemUI({ getToken, send, showToast, haptic, onSwitchTab })
     });
   }
 
-  guardBtn(sysSleepBtn, 'Sleep Display', 'Confirm Sleep?', () => {
+  guardBtn(sysSleepBtn, 'Sleep PC', 'Confirm Sleep?', () => {
     send({ op: 'sleep' });
-    showToast('Sleeping Mac display');
+    showToast('Sleeping PC');
     closeSheet();
   });
 
-  guardBtn(sysLockBtn, 'Lock Mac', 'Confirm Lock?', () => {
+  guardBtn(sysLockBtn, 'Lock PC', 'Confirm Lock?', () => {
     send({ op: 'lock' });
-    showToast('Mac locked');
+    showToast('PC locked');
     closeSheet();
   });
 

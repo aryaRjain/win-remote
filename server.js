@@ -580,10 +580,44 @@ wss.on('connection', (ws) => {
       else if (op === 'open') {
         const appTarget = ALLOWED_APPS.get(String(msg.app || '').toLowerCase());
         if (appTarget) execFile('cmd.exe', ['/c', 'start', '', appTarget], () => {});
-      } else if (op === 'runMacro' && Array.isArray(msg.steps)) {
-        for (const s of msg.steps) {
-          const check = validateStep(s, ALLOWED_APPS);
-          if (check.ok && check.step.type === 'key') sendHelper({ cmd: 'key', key: check.step.key, mods: check.step.mods });
+      } else if (op === 'runMacro') {
+        let steps = null;
+        if (typeof msg.id === 'string' && !Array.isArray(msg.steps)) {
+          for (const d of macrosData.decks) {
+            const m = d.macros.find((x) => x.id === msg.id);
+            if (m) { steps = m.steps; break; }
+          }
+        } else if (Array.isArray(msg.steps)) {
+          steps = msg.steps;
+        }
+        if (steps) {
+          (async () => {
+            for (const rawStep of steps) {
+              const check = validateStep(rawStep, ALLOWED_APPS);
+              if (!check.ok) continue;
+              const s = check.step;
+              if (s.type === 'key') sendHelper({ cmd: 'key', key: s.key, mods: s.mods });
+              else if (s.type === 'type') sendHelper({ cmd: 'type', text: s.text });
+              else if (s.type === 'paste') {
+                await writeSystemClipboard(s.text);
+                sendHelper({ cmd: 'key', key: 'v', mods: ['ctrl'] });
+                if (s.submitEnter) sendHelper({ cmd: 'key', key: 'enter', mods: [] });
+              } else if (s.type === 'open') {
+                const target = ALLOWED_APPS.get(s.app);
+                if (target) execFile('cmd.exe', ['/c', 'start', '', target], () => {});
+              } else if (s.type === 'url') {
+                execFile('cmd.exe', ['/c', 'start', '', s.url], () => {});
+              } else if (s.type === 'volume') handleVolume(s);
+              else if (s.type === 'media') handleMedia(s);
+              else if (s.type === 'gesture') sendHelper({ cmd: s.name });
+              else if (s.type === 'sys') {
+                if (s.action === 'lock') sendHelper({ cmd: 'lock' });
+                else if (s.action === 'sleep') execFile('rundll32.exe', ['powrprof.dll,SetSuspendState', '0,1,0'], () => {});
+              } else if (s.type === 'delay') {
+                await new Promise((r) => setTimeout(r, s.ms));
+              }
+            }
+          })();
         }
       }
     } catch {}

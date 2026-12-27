@@ -12,9 +12,9 @@ const STEP_TYPES = [
 ];
 
 const APP_OPTIONS = [
-  'finder', 'safari', 'chrome', 'arc', 'firefox', 'terminal',
-  'vscode', 'spotify', 'music', 'notes', 'messages', 'mail',
-  'calendar', 'settings', 'activity monitor',
+  'explorer', 'edge', 'chrome', 'firefox', 'terminal',
+  'powershell', 'vscode', 'spotify', 'notepad',
+  'task manager', 'settings',
 ];
 
 export function initDeck({ getToken, send, showToast, haptic }) {
@@ -191,10 +191,10 @@ export function initDeck({ getToken, send, showToast, haptic }) {
       }
       typeSel.addEventListener('change', () => {
         const t = typeSel.value;
-        if (t === 'key') editingSteps[idx] = { type: 'key', key: 'c', mods: ['cmd'] };
+        if (t === 'key') editingSteps[idx] = { type: 'key', key: 'c', mods: ['ctrl'] };
         else if (t === 'type') editingSteps[idx] = { type: 'type', text: 'hello' };
         else if (t === 'paste') editingSteps[idx] = { type: 'paste', text: 'hello', submitEnter: false };
-        else if (t === 'open') editingSteps[idx] = { type: 'open', app: 'safari' };
+        else if (t === 'open') editingSteps[idx] = { type: 'open', app: 'edge' };
         else if (t === 'url') editingSteps[idx] = { type: 'url', url: 'https://example.com' };
         else if (t === 'volume') editingSteps[idx] = { type: 'volume', delta: 6 };
         else if (t === 'media') editingSteps[idx] = { type: 'media', action: 'playpause' };
@@ -239,7 +239,7 @@ export function initDeck({ getToken, send, showToast, haptic }) {
         k.addEventListener('input', () => { step.key = k.value.trim(); });
         const m = document.createElement('input');
         m.className = 'editor-input';
-        m.placeholder = 'Mods comma-separated (cmd, shift, ctrl, opt)';
+        m.placeholder = 'Mods comma-separated (ctrl, shift, alt, win)';
         m.value = (step.mods || []).join(', ');
         m.addEventListener('input', () => {
           step.mods = m.value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -323,11 +323,17 @@ export function initDeck({ getToken, send, showToast, haptic }) {
       } else if (step.type === 'gesture') {
         const sel = document.createElement('select');
         sel.className = 'mini-select';
-        for (const g of ['mission', 'expose', 'spaceLeft', 'spaceRight']) {
+        const gestureLabels = [
+          ['mission', 'Task View'],
+          ['expose', 'Show Desktop'],
+          ['spaceLeft', 'Desktop ←'],
+          ['spaceRight', 'Desktop →'],
+        ];
+        for (const [val, lbl] of gestureLabels) {
           const o = document.createElement('option');
-          o.value = g;
-          o.textContent = g;
-          if (g === step.name) o.selected = true;
+          o.value = val;
+          o.textContent = lbl;
+          if (val === step.name) o.selected = true;
           sel.appendChild(o);
         }
         sel.addEventListener('change', () => { step.name = sel.value; });
@@ -509,7 +515,7 @@ export function initDeck({ getToken, send, showToast, haptic }) {
       icon: '⚡',
       color: '#6366f1',
       confirm: false,
-      steps: [{ type: 'key', key: 'space', mods: ['cmd'] }],
+      steps: [{ type: 'key', key: 's', mods: ['win'] }],
     };
     deck.macros.push(m);
     renderGrid();
@@ -579,7 +585,7 @@ export function initDeck({ getToken, send, showToast, haptic }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'macremote-macros.json';
+    a.download = 'winremote-macros.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
@@ -621,7 +627,7 @@ export function initDeck({ getToken, send, showToast, haptic }) {
   return {
     load,
     handleActiveApp(name, bundleId) {
-      deckActiveApp.textContent = name || bundleId || 'Mac';
+      deckActiveApp.textContent = name || bundleId || 'PC';
       if (state.autoSwitch && !editMode && Date.now() > manualOverrideUntil) {
         const matched = matchDeckForApp(name, bundleId);
         if (matched && matched.id !== activeDeckId) {
